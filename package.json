@@ -1,0 +1,53 @@
+{
+  "name": "@argszero/dsh-tool-reference-guard",
+  "version": "0.1.0",
+  "description": "Stop an Anthropic in-history request from failing 400 tool_reference_unresolved after a tool is added and later removed in the same session. The projection keeps the tool-removal block for a tool it declared with deferLoading, pi-ai drops deferred declarations from the top-level tools list, and the removal block still names the tool via tool_reference. Mounted on the public llm/stream waterfall, this plugin drops removal blocks that name a deferred, no-longer-active tool. Answers discussion #16500.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": "^22.19.0 || >=24",
+    "dsh": ">=0.3.0-rc.1 <0.5.0-0"
+  },
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/index.d.ts",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/argszero/dsh-tool-reference-guard.git"
+  },
+  "homepage": "https://github.com/argszero/dsh-tool-reference-guard#readme",
+  "bugs": {
+    "url": "https://github.com/argszero/dsh-tool-reference-guard/issues"
+  },
+  "keywords": ["dsh", "deepseek-harness", "cordis", "plugin", "llm-stream", "tool-removal", "tool_reference_unresolved", "anthropic"],
+  "scripts": {
+    "build": "tsc",
+    "pretest": "tsc",
+    "prepublishOnly": "tsc",
+    "test": "node --test \"test/*.spec.mjs\""
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.2.2-alpha.3",
+    "@deepseek-ai/dsh-llm": "0.4.0-alpha.1",
+    "@types/node": "^22.10.2",
+    "typescript": "^5.5.0"
+  }
+}

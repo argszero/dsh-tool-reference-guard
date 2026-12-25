@@ -1,0 +1,20 @@
+# The @argszero/dsh-tool-reference-guard bundle patch.
+#
+# It mounts with no config. On an in-history route it removes a tool-removal
+# block that names a tool the projection declared with deferLoading and that is
+# no longer active, because that name is not in the top-level tools the route
+# sends; the Anthropic endpoint answers 400 tool_reference_unresolved for it.
+#
+# What it does not do: it rewrites the request, never the session log.
+#
+# Tune via a profile layer if desired:
+#
+#   - set:
+#       - id: tool-reference-guard
+#         config:
+#           observeOnly: false   # true = report what would be dropped, send unchanged
+#           warnLimit: 5         # bounded diagnostics; 0 silences them
+
+- insert:
+    - id: tool-reference-guard
+      name: '@argszero/dsh-tool-reference-guard'
